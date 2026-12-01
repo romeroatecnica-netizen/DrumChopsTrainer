@@ -657,7 +657,7 @@ export default function App() {
           t={t}
         />
 
-        {/* Media.net Ad Slots + Contextual Gear + Editorial SEO Guide + FAQ */}
+        {/* Affiliate Product Recommendations + Editorial SEO Guide + FAQ */}
         <MonetizationAndSeoGuide t={t} />
       </main>
 

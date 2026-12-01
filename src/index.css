@@ -29,8 +29,7 @@
 }
 
 @media print {
-  .no-print,
-  .ad-slot-container {
+  .no-print {
     display: none !important;
   }
 }

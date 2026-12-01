@@ -1,4 +1,7 @@
 import type { SupportedLang } from '../config/site';
+import { buildAmazonEsAffiliateUrl } from '../config/affiliates';
+
+export type GearProductId = 'iem' | 'pad' | 'stand' | 'sticks';
 
 export interface FaqItem {
   q: string;
@@ -154,7 +157,15 @@ export interface TranslationBundle {
   gear: {
     heading: string;
     disclosure: string;
-    items: Array<{ title: string; subtitle: string; cta: string; url: string }>;
+    pricePrefix: string;
+    items: Array<{
+      id: GearProductId;
+      title: string;
+      subtitle: string;
+      price: string;
+      cta: string;
+      url: string;
+    }>;
   };
   editorial: {
     heading: string;
@@ -364,32 +375,46 @@ const en: TranslationBundle = {
     close: 'Close',
   },
   gear: {
-    heading: 'Essential Practice Gear for Chop Building',
-    disclosure: 'Recommended tools for quiet pad work, stick control, and hearing protection (affiliate links).',
+    heading: 'Top-Selling Gear & Studio Essentials',
+    disclosure:
+      'Affiliate Disclosure: As an Amazon Spain Associate (tag=bastelar-21), we earn from qualifying purchases on Amazon.es. Indicative prices may vary.',
+    pricePrefix: 'From',
     items: [
       {
+        id: 'iem',
+        title: 'In-Ear Monitor Headphones (+25 dB)',
+        subtitle:
+          'High-conversion studio & daily IEMs with noise isolation for clear click & music playback.',
+        price: '24,99 €',
+        cta: 'View on Amazon.es',
+        url: buildAmazonEsAffiliateUrl('auriculares in ear monitor cable'),
+      },
+      {
+        id: 'pad',
         title: '12" Dual-Surface Practice Pad',
-        subtitle: 'Gum rubber & high-resistance foam for clean rebound and finger endurance.',
-        cta: 'View Pad Options',
-        url: 'https://www.amazon.com/s?k=12+inch+drum+practice+pad',
+        subtitle:
+          'Gum rubber & high-resistance foam for quiet rebound training anywhere.',
+        price: '34,90 €',
+        cta: 'View on Amazon.es',
+        url: buildAmazonEsAffiliateUrl('pad practica bateria 12 pulgadas'),
       },
       {
-        title: 'American Hickory 5A / 5B Sticks',
-        subtitle: 'Matched-weight hickory pairs for balanced wrist fulcrum and tom articulation.',
-        cta: 'Browse Drumsticks',
-        url: 'https://www.amazon.com/s?k=hickory+5a+drumsticks',
+        id: 'stand',
+        title: 'Articulated Tablet & Phone Stand',
+        subtitle:
+          'Heavy-duty desk & kit clamp mount to keep drumchopcue at eye level while practicing.',
+        price: '19,99 €',
+        cta: 'View on Amazon.es',
+        url: buildAmazonEsAffiliateUrl('soporte tablet movil brazo articulado'),
       },
       {
-        title: 'Isolation In-Ear Monitors / Headphones',
-        subtitle: '25 dB+ passive isolation to lock cleanly onto drumchopcue’s click on acoustic kits.',
-        cta: 'Compare Monitors',
-        url: 'https://www.amazon.com/s?k=drummer+isolation+in+ear+monitors',
-      },
-      {
-        title: 'Stick Control & Rudimental Method Books',
-        subtitle: 'Classic sticking encyclopedias to pair with linear kit orchestrations.',
-        cta: 'Explore Books',
-        url: 'https://www.amazon.com/s?k=stick+control+for+the+snare+drummer',
+        id: 'sticks',
+        title: 'American Hickory 5A Drumsticks',
+        subtitle:
+          'Balanced bestseller hickory pairs for clean wrist fulcrum and tom articulation.',
+        price: '14,90 €',
+        cta: 'View on Amazon.es',
+        url: buildAmazonEsAffiliateUrl('baquetas bateria 5a nogal americano'),
       },
     ],
   },
@@ -632,32 +657,46 @@ const es: TranslationBundle = {
     close: 'Cerrar',
   },
   gear: {
-    heading: 'Equipamiento Recomendado para Estudiar Chops',
-    disclosure: 'Material contextual para estudio en pad, control de baquetas y protección auditiva (enlaces de afiliado).',
+    heading: 'Top Ventas y Equipamiento Recomendado',
+    disclosure:
+      'Aviso legal de afiliado: En calidad de Afiliado de Amazon España, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables en Amazon.es. Precios orientativos.',
+    pricePrefix: 'Desde ~',
     items: [
       {
-        title: 'Pad de Práctica 12" Doble Superficie',
-        subtitle: 'Goma natural y superficie blanda para trabajar rebote y resistencia de dedos.',
-        cta: 'Ver Pads',
-        url: 'https://www.amazon.com/s?k=12+inch+drum+practice+pad',
+        id: 'iem',
+        title: 'Auriculares In-Ear Monitor (+25 dB)',
+        subtitle:
+          'Superventas en audio con gran aislamiento para escuchar el clic y música con máxima nitidez.',
+        price: '24,99 €',
+        cta: 'Ver en Amazon.es',
+        url: buildAmazonEsAffiliateUrl('auriculares in ear monitor cable'),
       },
       {
-        title: 'Baquetas Nogal Americano 5A / 5B',
-        subtitle: 'Pares emparejados por peso para un punto de pivote equilibrado en toms y caja.',
-        cta: 'Ver Baquetas',
-        url: 'https://www.amazon.com/s?k=hickory+5a+drumsticks',
+        id: 'pad',
+        title: 'Pad de Práctica 12" Doble Cara',
+        subtitle:
+          'Goma natural y superficie blanda para estudiar rebote y digitación sin hacer ruido.',
+        price: '34,90 €',
+        cta: 'Ver en Amazon.es',
+        url: buildAmazonEsAffiliateUrl('pad practica bateria 12 pulgadas'),
       },
       {
-        title: 'Auriculares In-Ear de Aislamiento',
-        subtitle: 'Aislamiento pasivo +25 dB para seguir el clic de drumchopcue sobre batería acústica.',
-        cta: 'Ver Auriculares',
-        url: 'https://www.amazon.com/s?k=drummer+isolation+in+ear+monitors',
+        id: 'stand',
+        title: 'Soporte Articulado Tablet y Móvil',
+        subtitle:
+          'Brazo articulado superventas para colocar drumchopcue a la altura perfecta junto al kit.',
+        price: '19,99 €',
+        cta: 'Ver en Amazon.es',
+        url: buildAmazonEsAffiliateUrl('soporte tablet movil brazo articulado'),
       },
       {
-        title: 'Libros Clásicos de Rudimentos',
-        subtitle: 'Métodos de Stick Control para combinar con orquestaciones lineales.',
-        cta: 'Ver Libros',
-        url: 'https://www.amazon.com/s?k=stick+control+for+the+snare+drummer',
+        id: 'sticks',
+        title: 'Baquetas Nogal Americano 5A',
+        subtitle:
+          'El par más vendido en Amazon España: equilibrio ideal para caja, toms y pad.',
+        price: '14,90 €',
+        cta: 'Ver en Amazon.es',
+        url: buildAmazonEsAffiliateUrl('baquetas bateria 5a nogal americano'),
       },
     ],
   },
